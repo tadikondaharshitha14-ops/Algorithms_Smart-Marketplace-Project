@@ -1,0 +1,41 @@
+
+SESSION 5: PROFILING-DRIVEN OPTIMISATION
+
+Objective:
+Identify performance bottlenecks and improve search performance.
+
+Baseline Method:
+Linear Search.
+
+Optimised Method:
+Dictionary Search.
+
+Input:
+20 products from data/products.csv.
+
+Number of searches:
+10000.
+
+Normal Execution Results:
+Linear Search Time: 0.0046166 seconds
+Dictionary Search Time: 0.0009096 seconds
+
+Profiling Results:
+Linear Search cumulative time: 0.011 seconds
+Dictionary Search cumulative time: 0.003 seconds
+
+Correctness:
+Both search methods returned correct results.
+
+Observation:
+Linear search checks products one by one.
+Dictionary search uses a hash table to find products using IDs.
+Dictionary search was faster in our experiment.
+
+Time Complexity:
+Linear Search: O(n)
+Dictionary Search: O(1) average.
+
+Conclusion:
+Profiling helped identify linear search as a performance bottleneck.
+Dictionary search improved repeated product lookup performance.

@@ -1,0 +1,37 @@
+SESSION 6: VIVA QUESTIONS
+
+1. What is a computational model?
+It describes how a computer performs operations and uses resources.
+
+2. What is linear search?
+It checks elements one by one.
+
+3. What is dictionary search?
+It uses keys to find values quickly.
+
+4. What is the average time complexity of dictionary search?
+O(1).
+
+5. What is the time complexity of linear search?
+O(n).
+
+6. What is batched search?
+It processes multiple search requests together.
+
+7. What is the RAM model?
+It assumes basic memory operations take constant time.
+
+8. What is the I/O model?
+It measures data transfer between memory and storage.
+
+9. What is a parallel model?
+It uses multiple processors to perform tasks simultaneously.
+
+10. Which method performed fewer operations in our experiment?
+Batched search.
+
+11. Why does linear search become slower for larger catalogues?
+It checks more products.
+
+12. What is the main objective of Session 6?
+To choose a suitable computational model for a given workload.

@@ -1,0 +1,37 @@
+SESSION 12: VIVA QUESTIONS AND ANSWERS
+
+1. What is Mo's Algorithm?
+Mo's Algorithm is used to answer multiple offline range queries efficiently.
+
+2. Why is Mo's Algorithm used?
+It reduces repeated calculations while processing range queries.
+
+3. What is an offline query?
+An offline query is a query that can be processed after all queries are collected.
+
+4. What is Square-Root Decomposition?
+It is a technique that divides an array into smaller blocks.
+
+5. Why is Square-Root Decomposition used?
+It helps answer range queries efficiently.
+
+6. What is a block?
+A block is a smaller group of array elements.
+
+7. What is the block size in our program?
+The block size is 2.
+
+8. What does Mo's Algorithm calculate in our program?
+It calculates the number of distinct elements in a range.
+
+9. What is the distinct count for query (0, 3)?
+The distinct count is 3.
+
+10. What is the range sum from index 1 to 5?
+The range sum is 12.
+
+11. What are the applications of Mo's Algorithm?
+It is used in offline range queries and competitive programming.
+
+12. What are the applications of Square-Root Decomposition?
+It is used in range queries and array processing.

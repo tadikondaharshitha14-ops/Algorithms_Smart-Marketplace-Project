@@ -1,0 +1,35 @@
+
+SESSION 3: VIVA QUESTIONS
+
+1. What is amortised analysis?
+It calculates average operation cost over a sequence
+of operations.
+
+2. What is a dynamic array?
+An array that automatically increases its capacity.
+
+3. Why do we double the capacity?
+To reduce frequent resizing operations.
+
+4. What is resizing?
+Creating a larger array and copying old elements.
+
+5. What is the complexity of normal append?
+O(1).
+
+6. What is the complexity of resizing?
+O(n).
+
+7. What is amortised append complexity?
+O(1).
+
+8. What is the accounting method?
+It saves extra credits from cheap operations to pay
+for expensive future operations.
+
+9. What is the potential method?
+It uses a mathematical function to represent stored
+credit in a data structure.
+
+10. What is the total number of copies in our experiment?
+7 copies.

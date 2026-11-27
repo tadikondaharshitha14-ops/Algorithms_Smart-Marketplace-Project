@@ -1,0 +1,37 @@
+SESSION 11: VIVA QUESTIONS AND ANSWERS
+
+1. What is a tree?
+A tree is a hierarchical data structure containing nodes and edges.
+
+2. What is Heavy-Light Decomposition?
+It is a technique that divides a tree into smaller chains to answer path queries efficiently.
+
+3. Why is HLD used?
+It is used to perform path queries efficiently.
+
+4. What is a heavy edge?
+It connects a node to its largest child subtree.
+
+5. What is a light edge?
+It connects a node to a child that is not the largest child subtree.
+
+6. What is a Link-Cut Tree?
+It is a data structure used to manage dynamic trees.
+
+7. What is a link operation?
+It connects two separate trees or nodes.
+
+8. What is a cut operation?
+It removes an edge between two nodes.
+
+9. What is a path query?
+It is a query that calculates information along a path between two nodes.
+
+10. What is the path sum in our program?
+The path sum is 170.
+
+11. What are the applications of HLD?
+It is useful in network structures, tree queries and hierarchical systems.
+
+12. What are the applications of Link-Cut Trees?
+They are useful in dynamic networks and changing tree structures.

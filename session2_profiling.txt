@@ -1,0 +1,44 @@
+
+SESSION 2: PROFILING LOG
+
+Project: Smart Marketplace
+
+Hardware:
+Windows computer
+Python 3.14.5
+
+Experiment:
+Sequential access vs Indirect access
+
+Catalogue size:
+50,000 products
+
+Number of trials:
+5
+
+Results:
+Sequential access:
+Trial 1: 0.0072456 seconds
+Trial 2: 0.0064331 seconds
+Trial 3: 0.0063192 seconds
+Trial 4: 0.0063315 seconds
+Trial 5: 0.0063120 seconds
+
+Indirect access:
+Trial 1: 0.0078609 seconds
+Trial 2: 0.0069044 seconds
+Trial 3: 0.0070047 seconds
+Trial 4: 0.0073228 seconds
+Trial 5: 0.0069963 seconds
+
+Correctness:
+All five trials returned True.
+
+Bottleneck explanation:
+Indirect access requires index-based access.
+Sequential access reads elements in order.
+Sequential access was faster in these experiments.
+
+Limitation:
+This experiment uses Python data structures.
+It does not directly measure CPU cache misses.

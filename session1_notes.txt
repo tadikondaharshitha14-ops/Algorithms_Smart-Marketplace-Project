@@ -1,0 +1,29 @@
+
+SESSION 1: COMPUTATIONAL MODELS AND COST ANALYSIS
+
+Project: Smart Marketplace
+
+1. Objective:
+To search available laptops under Rs.60000.
+
+2. Algorithm:
+Linear Search.
+
+3. Time Complexity:
+O(n)
+
+4. Results:
+20 products: 20 operations, 5 block reads.
+100 products: 100 operations, 25 block reads.
+500 products: 500 operations, 125 block reads.
+
+5. Observations:
+As catalogue size increases, search operations increase.
+Linear Search checks every product.
+
+6. Correctness:
+All three experiments returned True.
+
+7. Conclusion:
+Linear Search is simple and gives correct results,
+but its execution cost increases with catalogue size.

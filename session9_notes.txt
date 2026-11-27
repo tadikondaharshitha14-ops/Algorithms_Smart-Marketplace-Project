@@ -1,0 +1,39 @@
+SESSION 9: SUFFIX ARRAYS AND LCP
+
+1. Objective
+To arrange string suffixes in sorted order and find common prefixes.
+
+2. Suffix
+A suffix is a part of a string starting from a particular position and continuing to the end.
+
+3. Suffix Array
+- Stores the starting positions of suffixes in sorted order.
+- Helps in efficient string searching.
+- Example: banana
+- Suffix Array: [5, 3, 1, 0, 4, 2]
+
+4. LCP
+LCP means Longest Common Prefix.
+- It finds the number of common starting characters between two neighbouring sorted suffixes.
+- Example: ana and anana have 3 common characters.
+
+5. Substring Searching
+- Used to find a particular pattern inside a string.
+- In banana, the pattern ana appears at positions 1 and 3.
+
+6. DC3 Algorithm
+- DC3 is used for efficient Suffix Array construction.
+- It divides positions into groups based on their remainder when divided by 3.
+- It uses sorting, ranking and merging.
+- Time complexity: O(n).
+
+7. Project Application
+Suffix Arrays help search product names and descriptions in a Smart Marketplace.
+
+8. Result
+Successfully generated the Suffix Array and LCP Array.
+Found the substring ana at positions 1 and 3.
+Completed the educational DC3 grouping trace.
+
+9. Conclusion
+Suffix Arrays and LCP help perform efficient string searching and text processing.

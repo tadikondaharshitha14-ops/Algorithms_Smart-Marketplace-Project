@@ -1,0 +1,36 @@
+
+SESSION 3: AMORTISED ANALYSIS
+
+Objective:
+To implement dynamic event storage.
+
+Initial capacity:
+1
+
+Growth strategy:
+Double the capacity when the buffer becomes full.
+
+Events:
+Search, View and Purchase.
+
+Total events:
+8
+
+Final capacity:
+8
+
+Total copied elements:
+7
+
+Copy calculation:
+1 + 2 + 4 = 7
+
+Time complexity:
+Normal append: O(1)
+Resizing append: O(n)
+Amortised append: O(1)
+
+Conclusion:
+Dynamic arrays automatically increase capacity.
+Although resizing requires copying elements,
+the amortised append cost is O(1).

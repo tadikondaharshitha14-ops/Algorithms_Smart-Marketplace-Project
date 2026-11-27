@@ -1,0 +1,51 @@
+# SESSION 12: MO'S ALGORITHM AND SQUARE-ROOT DECOMPOSITION
+
+## 1. Aim
+To understand Mo's Algorithm and Square-Root Decomposition using product data.
+
+## 2. Mo's Algorithm
+- Mo's Algorithm is used to answer multiple range queries.
+- It processes queries in a sorted order.
+- It maintains the current range using add and remove operations.
+- It is useful for offline range queries.
+
+## 3. Square-Root Decomposition
+- It divides an array into smaller blocks.
+- Each block stores the sum of its elements.
+- It helps answer range queries efficiently.
+- It reduces repeated calculations.
+
+## 4. Program Explanation
+- An array of product values is created.
+- Three range queries are given.
+- Mo's Algorithm calculates distinct elements in each range.
+- Square-Root Decomposition calculates block sums.
+- A normal method is also used for comparison.
+
+## 5. Expected Output
+
+Original Array:
+[1, 2, 1, 3, 2, 4, 1, 3]
+
+Distinct element counts:
+- Query (0, 3): 3
+- Query (1, 5): 4
+- Query (2, 7): 4
+
+Block sums:
+[3, 4, 6, 4]
+
+Range sum from index 1 to 5: 12
+
+Normal method range sum: 12
+
+## 6. Applications
+- Database range queries
+- Product analytics
+- Competitive programming
+- Large array processing
+
+## 7. Conclusion
+Mo's Algorithm efficiently processes offline range queries. Square-Root Decomposition divides an array into blocks to answer range queries. Both techniques are useful in advanced data structures.
+
+Note: This program demonstrates Mo's Algorithm for distinct-element queries and Square-Root Decomposition for range sums. It does not include update operations.

@@ -1,0 +1,53 @@
+
+SESSION 4: EXPECTED COMPLEXITY AND FINGERPRINTS
+
+Objective:
+To identify duplicate product descriptions.
+
+Technique:
+Fingerprint-based duplicate detection.
+
+Hash function:
+MD5.
+
+Fingerprint size:
+2 hexadecimal characters.
+
+Experiment:
+Changed product 2 description to match product 1.
+
+Result:
+20 products were checked.
+19 fingerprint groups were created.
+Product 1 and product 2 were identified as duplicates.
+
+Hash collision:
+Different descriptions may produce the same fingerprint.
+
+Verification:
+Original descriptions are compared to confirm duplicates.
+
+Conclusion:
+Fingerprints help identify duplicate candidates.
+Exact text comparison prevents false duplicate detection.
+COLLISION EXPERIMENT
+
+Objective: Demonstrate fingerprint collisions.
+
+Fingerprint size: 2 hexadecimal characters (8 bits).
+
+Description 1: Marketplace product description 18
+Description 2: Marketplace product description 21
+
+Both descriptions produced the same fingerprint: b6.
+
+Same fingerprint: True
+Same description: False
+
+Observation:
+Different descriptions can have the same fingerprint.
+Therefore, exact text comparison is necessary to confirm duplicates.
+
+Conclusion:
+Fingerprints help identify duplicate candidates, but they cannot
+guarantee that two descriptions are identical.

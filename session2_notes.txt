@@ -1,0 +1,34 @@
+
+SESSION 2: HARDWARE PERFORMANCE BOTTLENECKS
+
+Objective:
+To compare sequential and indirect data access.
+
+Catalogue size:
+50,000 products.
+
+Experiment:
+Five trials were performed.
+
+Observation:
+Sequential access was faster in all five trials.
+
+Reason:
+Sequential access reads data in order and can
+make better use of CPU cache.
+
+Hardware concepts:
+1. CPU - Executes instructions.
+2. Cache - Fast memory near CPU.
+3. RAM - Main memory.
+4. Branch prediction - Predicts program decisions.
+5. SIMD - Single Instruction Multiple Data.
+6. NUMA - Non-Uniform Memory Access.
+
+Conclusion:
+Memory access patterns can affect program performance.
+Sequential access performed better in this experiment.
+
+Limitation:
+This Python experiment does not directly measure
+CPU cache misses or hardware performance counters.

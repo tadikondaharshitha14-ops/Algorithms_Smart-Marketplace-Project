@@ -1,0 +1,31 @@
+SESSION 8: VIVA QUESTIONS AND ANSWERS
+
+1. What is a Persistent Data Structure?
+It is a data structure that keeps previous versions available after updates.
+
+2. What is Path Copying?
+Path Copying creates new nodes only along the path that is changed.
+
+3. What is the main advantage of Path Copying?
+It saves memory by sharing unchanged nodes.
+
+4. What is a snapshot?
+A snapshot is a saved version of data at a particular time.
+
+5. What is Full Snapshot Copying?
+It creates a complete copy of the data for every new version.
+
+6. What is the difference between Path Copying and Full Snapshot Copying?
+Path Copying shares unchanged nodes, while Full Snapshot Copying copies all data.
+
+7. What is persistence?
+Persistence means older versions remain available after updates.
+
+8. How many versions did we create in Session 8?
+We created three versions.
+
+9. What is the use of persistent data structures in a Smart Marketplace?
+They maintain product catalogue history and previous versions.
+
+10. What was the result of Session 8?
+All three catalogue versions were created successfully, and older versions remained unchanged.

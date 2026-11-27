@@ -1,0 +1,44 @@
+SESSION 8: PERSISTENT CATALOGUE SNAPSHOTS
+
+1. Objective
+To create multiple versions of a product catalogue without changing older versions.
+
+2. Persistent Data Structure
+A persistent data structure keeps previous versions available even after updates.
+
+3. Path Copying
+- Path Copying creates new nodes only along the changed path.
+- Unchanged nodes are shared between versions.
+- Older versions remain unchanged.
+- It can save memory.
+
+4. Catalogue Versions
+- Version 0: Original catalogue.
+- Version 1: Updated Mobile to Smartphone.
+- Version 2: Added Headphones.
+- All older versions remain unchanged.
+
+5. Full Snapshot Copying
+- Creates a complete copy for every new version.
+- Uses more memory when many versions are created.
+- Each version is stored separately.
+
+6. Comparison
+Path Copying:
+- Shares unchanged nodes.
+- Copies only changed paths.
+
+Full Snapshot Copying:
+- Copies the complete catalogue.
+- Uses additional memory.
+
+7. Project Application
+In a Smart Marketplace, persistent snapshots can maintain previous product catalogue versions and support version history.
+
+8. Result
+Successfully created three catalogue versions.
+Older versions remained unchanged.
+Compared Path Copying with Full Snapshot Copying.
+
+9. Conclusion
+Persistent data structures help maintain multiple catalogue versions efficiently.

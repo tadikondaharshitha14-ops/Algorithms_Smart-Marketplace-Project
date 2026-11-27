@@ -1,0 +1,31 @@
+SESSION 5: VIVA QUESTIONS
+
+1. What is profiling?
+Profiling is the process of measuring program performance.
+
+2. What is a bottleneck?
+A bottleneck is the part of a program that takes more time.
+
+3. What is linear search?
+Linear search checks elements one by one.
+
+4. What is dictionary search?
+Dictionary search uses a key to find a value.
+
+5. What is the time complexity of linear search?
+O(n).
+
+6. What is the average time complexity of dictionary search?
+O(1).
+
+7. Which method was faster in our experiment?
+Dictionary search.
+
+8. Why was dictionary search faster?
+It uses product IDs as keys instead of checking every product.
+
+9. What is cProfile?
+cProfile is a Python tool used to measure function execution time.
+
+10. What is the main objective of Session 5?
+To identify performance bottlenecks and optimise the program.

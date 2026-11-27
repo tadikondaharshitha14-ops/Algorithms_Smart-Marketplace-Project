@@ -1,0 +1,35 @@
+SESSION 7: RANGE QUERIES AND LAZY UPDATES
+
+1. Objective
+To perform range queries and range updates efficiently using advanced data structures.
+
+2. Fenwick Tree
+- Fenwick Tree is also called Binary Indexed Tree.
+- It supports point updates and prefix sum queries.
+- It can calculate the sum of a selected range.
+- Time complexity: O(log n) for update and query.
+
+3. Lazy Segment Tree
+- Segment Tree supports range queries and range updates.
+- Lazy propagation delays updates until they are needed.
+- It avoids updating every element individually.
+- Time complexity: O(log n) for range update and query.
+
+4. Project Application
+In a smart marketplace:
+- Fenwick Tree can calculate sales totals for selected days.
+- Lazy Segment Tree can update stock quantities for a range of products.
+
+5. Testing
+- Tested single-element range.
+- Tested full range.
+- Tested empty range.
+- Tested 100 random range updates.
+- Compared Segment Tree results with a normal Python list.
+
+6. Result
+All 100 random tests passed successfully.
+The data structures produced correct range sums.
+
+7. Conclusion
+Fenwick Trees and Lazy Segment Trees help perform efficient range operations in large datasets.

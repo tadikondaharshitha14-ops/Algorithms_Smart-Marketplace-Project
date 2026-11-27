@@ -1,0 +1,42 @@
+SESSION 5: PROFILING LOG
+
+Project: Smart Marketplace Search and Real Time Analytics System
+
+Workload:
+Products: 20
+Number of searches: 10000
+Search ID: 10
+
+Tools Used:
+Python time.perf_counter()
+Python cProfile
+
+Profile Results:
+Linear Search:
+Function calls: 10000
+Cumulative time: 0.011 seconds
+
+Dictionary Search:
+Function calls: 10000
+Cumulative time: 0.003 seconds
+
+Bottleneck:
+Linear search takes more time because it checks products one by one.
+
+Optimisation:
+A dictionary was created using product IDs as keys.
+Dictionary lookup avoids scanning the complete product list.
+
+Correctness:
+Both methods returned the correct product.
+
+Observation:
+Dictionary search was faster in this experiment.
+
+Note:
+Profiling adds overhead to execution time. Results may vary between runs.
+Dictionary creation time was not included in the repeated-search benchmark.
+
+Conclusion:
+Profiling identified linear search as the slower operation.
+Dictionary search improved repeated product lookup performance.

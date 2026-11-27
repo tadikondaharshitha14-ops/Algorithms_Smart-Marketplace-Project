@@ -1,0 +1,25 @@
+SESSION 4 VIVA QUESTIONS
+
+1. What is a fingerprint?
+A fingerprint is a short hash value used to identify data.
+
+2. What is hashing?
+Hashing converts input data into a fixed-size hash value.
+
+3. What is MD5?
+MD5 stands for Message Digest Algorithm 5.
+
+4. What is a hash collision?
+A collision occurs when different inputs produce the same hash value.
+
+5. Does the same fingerprint guarantee duplicate data?
+No. We must compare the original data.
+
+6. Why do we use exact text comparison?
+To avoid incorrectly identifying different descriptions as duplicates.
+
+7. What is the purpose of this experiment?
+To identify duplicate product descriptions efficiently.
+
+8. What did you observe?
+Two different descriptions produced the same fingerprint b6.

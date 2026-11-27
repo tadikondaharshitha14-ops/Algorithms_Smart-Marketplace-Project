@@ -1,0 +1,31 @@
+SESSION 7: VIVA QUESTIONS AND ANSWERS
+
+1. What is a Fenwick Tree?
+A Fenwick Tree is a data structure used to calculate prefix sums efficiently.
+
+2. What is another name for a Fenwick Tree?
+It is also called a Binary Indexed Tree (BIT).
+
+3. What is the time complexity of a Fenwick Tree update?
+O(log n).
+
+4. What is a Segment Tree?
+A Segment Tree is a data structure used to perform range queries and updates.
+
+5. What is Lazy Propagation?
+Lazy Propagation delays updates until they are required.
+
+6. Why do we use Lazy Propagation?
+It avoids updating every element individually and improves efficiency.
+
+7. What is the time complexity of a Lazy Segment Tree range update?
+O(log n).
+
+8. What is a range query?
+A range query calculates information about a selected range of elements.
+
+9. What is the use of these data structures in a Smart Marketplace?
+They help calculate sales totals and update product stock efficiently.
+
+10. What was the result of Session 7 testing?
+All 100 random tests passed successfully.

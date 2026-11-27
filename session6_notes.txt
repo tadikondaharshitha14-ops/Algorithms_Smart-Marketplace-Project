@@ -1,0 +1,65 @@
+SESSION 6: CHOOSING THE RIGHT COMPUTATIONAL MODEL
+
+Objective:
+Compare different search methods and computational models.
+
+Methods:
+1. Linear Search
+2. Dictionary Search
+3. Batched Search
+
+Input:
+Product catalogues containing 20, 100, 500 and 1000 products.
+
+Number of Requests:
+5 product searches.
+
+Experimental Results:
+
+20 products:
+Linear operations = 90
+Batched operations = 20
+
+100 products:
+Linear operations = 490
+Batched operations = 100
+
+500 products:
+Linear operations = 2490
+Batched operations = 500
+
+1000 products:
+Linear operations = 4990
+Batched operations = 1000
+
+Computational Models:
+
+1. RAM Model:
+Assumes basic operations take constant time.
+Dictionary lookup takes O(1) average time.
+
+2. I/O Model:
+Measures data transfer between storage and memory.
+Large datasets may require more block reads.
+
+3. Parallel Model:
+Multiple processors perform parts of a task simultaneously.
+It can reduce execution time when work is divided properly.
+
+Time Complexities:
+
+Linear Search: O(n) per request.
+Dictionary Search: O(1) average per lookup after indexing.
+Batched Search: O(n) for one catalogue scan.
+
+Observation:
+Linear search performs more operations as catalogue size increases.
+Dictionary search provides fast average lookups.
+Batched search handles multiple requests in one scan.
+
+Correctness:
+All methods returned matching results.
+
+Conclusion:
+The best computational model depends on dataset size,
+number of requests, memory and hardware resources.

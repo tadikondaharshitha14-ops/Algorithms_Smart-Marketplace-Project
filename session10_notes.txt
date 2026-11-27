@@ -1,0 +1,47 @@
+SESSION 10: SUFFIX AUTOMATA
+
+1. Objective
+To construct a Suffix Automaton and search substrings efficiently.
+
+2. Suffix Automaton
+A Suffix Automaton is a data structure used to recognise substrings of a given string.
+
+3. States
+- States represent groups of substrings.
+- Each state stores information about substring lengths.
+
+4. Transitions
+- Transitions connect states using characters.
+- They help move from one state to another.
+
+5. Suffix Links
+- Suffix links connect a state to another state.
+- They represent the longest proper suffix information.
+
+6. Clones
+- Clones are additional states created during construction.
+- They help maintain the correct automaton structure.
+
+7. Substring Searching
+- Checks whether a pattern exists in a string.
+- ana, ban and nan were found in banana.
+- apple was not found.
+
+8. Comparison with Suffix Array
+Suffix Array:
+- Stores sorted suffix positions.
+- Useful for string searching.
+
+Suffix Automaton:
+- Stores states and transitions.
+- Recognises substrings efficiently.
+
+9. Project Application
+Suffix Automata can help search product names and descriptions in a Smart Marketplace.
+
+10. Result
+Successfully created a Suffix Automaton with 10 states.
+Tested substring searching and compared it with a Suffix Array.
+
+11. Conclusion
+Suffix Automata provide an efficient way to recognise substrings.
