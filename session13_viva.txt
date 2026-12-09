@@ -1,0 +1,47 @@
+
+SESSION 13: BLOOM FILTER - VIVA QUESTIONS
+
+1. What is a Bloom Filter?
+A Bloom Filter is a probabilistic data structure used to check whether an item might exist in a set.
+
+2. What is a false positive?
+A false positive occurs when the filter says an item might exist, but the item is actually absent.
+
+3. What is a false negative?
+A false negative occurs when the filter says an inserted item is absent. A standard Bloom Filter does not produce false negatives under valid operations.
+
+4. What is the purpose of hashing?
+Hashing converts an item into positions in the Bloom Filter bit array.
+
+5. What is the use of a Bloom Filter in Smart Marketplace?
+It quickly checks product IDs and avoids unnecessary exact database lookups.
+
+6. What is a Scalable Bloom Filter?
+It adds new filter layers when more items are inserted.
+
+7. What is a Counting Bloom Filter?
+It uses counters instead of bits and supports deletion.
+
+8. Why can't a normal Bloom Filter support deletion?
+Multiple items can share the same bit positions. Clearing a bit may incorrectly affect another item.
+
+9. What is a Cuckoo Filter?
+A probabilistic data structure that stores fingerprints in buckets and supports deletion.
+
+10. What is a fingerprint?
+A short representation of an item used by a Cuckoo Filter.
+
+11. What is the observed false-positive rate in this experiment?
+The observed false-positive rate is 3.7%.
+
+12. How many hash functions were used?
+Four hash functions.
+
+13. How many products were loaded?
+Twenty products.
+
+14. What is the theoretical packed memory used?
+Sixteen bytes.
+
+15. What is the main advantage of Bloom Filters?
+They provide fast membership checking with low memory usage.

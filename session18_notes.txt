@@ -1,0 +1,112 @@
+# SESSION 18: HEAVY HITTERS AND APPROXIMATION REVIEW
+
+## 1. Aim
+To identify frequently occurring products in a marketplace event stream using Misra–Gries and Space-Saving algorithms and compare their results with exact frequency counting.
+
+## 2. Problem Statement
+A marketplace receives thousands of product searches or purchase events. Maintaining exact frequency counts for every item can require additional memory. Heavy-hitter algorithms identify frequent items using a limited number of counters.
+
+## 3. Concepts
+
+- **Heavy Hitters:** Items that occur frequently in a data stream.
+- **Exact Counting:** Stores the actual frequency of every distinct item.
+- **Misra–Gries:** Maintains a limited number of counters and decreases all counters when a new item arrives and no free counter is available.
+- **Space-Saving:** Maintains a limited number of counters and replaces the minimum counter when a new item arrives.
+- **Candidate:** An item that an approximate algorithm identifies as potentially frequent.
+- **Recall:** The fraction of actual top items included in the candidate set.
+
+## 4. Algorithm
+
+1. Generate a marketplace event stream containing 10,000 product events.
+2. Calculate exact product frequencies.
+3. Identify the exact top five products.
+4. Run Misra–Gries with five counters.
+5. Run Space-Saving with five counters.
+6. Compare approximate counts with exact frequencies.
+7. Calculate top-five candidate recall.
+8. Compare approximate memory usage.
+9. Explain the algorithm guarantees and limitations.
+
+## 5. Results
+
+### Exact Product Frequencies
+
+| Product | Exact Frequency |
+|---|---:|
+| Laptop | 3000 |
+| Mobile | 2200 |
+| Headphones | 1500 |
+| Shoes | 1000 |
+| Watch | 800 |
+| Tablet | 600 |
+| Camera | 400 |
+| Keyboard | 250 |
+| Mouse | 150 |
+| Charger | 100 |
+
+Total events: 10,000  
+Different products: 10
+
+### Exact Top Five
+
+1. Laptop – 3000
+2. Mobile – 2200
+3. Headphones – 1500
+4. Shoes – 1000
+5. Watch – 800
+
+### Misra–Gries Results
+
+- Counter capacity: 5
+- Retained candidates: 4
+- Decrement operations: 1097
+- Top-five recall: 80%
+
+### Space-Saving Results
+
+- Counter capacity: 5
+- Retained candidates: 5
+- Replacement operations: 1990
+- Top-five recall: 60%
+
+### Memory Comparison
+
+| Method | Entries | Approximate Payload |
+|---|---:|---:|
+| Exact frequency map | 10 | 160 bytes |
+| Misra–Gries | 5 maximum | 80 bytes |
+| Space-Saving | 5 | 80 bytes |
+
+The calculation assumes 16 bytes per entry and excludes Python object overhead.
+
+## 6. Algorithm Guarantees
+
+### Misra–Gries
+- Uses at most k counters.
+- Every item with frequency greater than N/(k+1) is guaranteed to be retained.
+- Its stored counter never exceeds the item's actual frequency.
+
+### Space-Saving
+- Uses at most k counters.
+- Every item with frequency greater than N/k is guaranteed to be retained.
+- Its estimated count is an upper bound for a retained item's actual frequency.
+
+These are deterministic threshold guarantees. Observed recall and ranking depend on the input stream.
+
+## 7. Advantages
+
+1. Uses bounded counter storage.
+2. Processes events in a single pass.
+3. Helps identify frequently occurring products.
+4. Useful for large data streams.
+
+## 8. Limitations
+
+1. Approximate counts may differ from exact counts.
+2. Candidate sets may not contain every item in the exact top five.
+3. Space-Saving can overestimate frequencies.
+4. Small counter capacity can affect candidate accuracy.
+
+## 9. Conclusion
+
+Misra–Gries and Space-Saving successfully processed 10,000 marketplace events using a maximum of five counters each. They reduced counter storage compared with exact counting, but their candidate results differed from the exact top-five ranking. The experiment demonstrates the memory and accuracy trade-offs of heavy-hitter algorithms.

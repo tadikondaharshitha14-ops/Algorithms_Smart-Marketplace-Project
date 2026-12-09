@@ -1,0 +1,55 @@
+# SESSION 16: T-DIGEST – VIVA QUESTIONS AND ANSWERS
+
+**1. What is t-digest?**  
+T-digest is a data structure used to estimate percentiles from large datasets.
+
+**2. What is latency?**  
+Latency is the time taken by a request to receive a response.
+
+**3. What is a percentile?**  
+A percentile is a value below which a specified percentage of observations fall.
+
+**4. What is P50?**  
+P50 is the median. About 50% of observations are at or below this value.
+
+**5. What is P95?**  
+P95 is the value at or below which 95% of observations fall.
+
+**6. What is P99?**  
+P99 is the value at or below which 99% of observations fall.
+
+**7. Why is average response time insufficient?**  
+It can hide very slow requests experienced by some users.
+
+**8. What is a centroid?**  
+A centroid represents a group of values using a mean and a weight.
+
+**9. What is compression in t-digest?**  
+Compression combines centroids to reduce the number of stored summaries.
+
+**10. What happens when compression increases?**  
+Generally, more centroids are retained, which can improve percentile accuracy but uses more memory.
+
+**11. What is value error?**  
+It is the absolute difference between the estimated percentile value and the exact value.
+
+**12. What is rank error?**  
+It measures the difference between the estimated percentile's actual rank and its target percentile.
+
+**13. Why do we compare with exact percentiles?**  
+To evaluate how accurately t-digest estimates percentile values.
+
+**14. What were the exact percentile values in this session?**  
+P50 = 79.56 ms, P95 = 204.64 ms and P99 = 295.69 ms.
+
+**15. What were the t-digest estimates?**  
+P50 = 79.51 ms, P95 = 203.92 ms and P99 = 300.86 ms.
+
+**16. How many centroids were stored at compression 100?**  
+113 centroids.
+
+**17. What was the approximate centroid memory?**  
+1,808 bytes, excluding Python object overhead.
+
+**18. Does t-digest provide a universal strict error guarantee?**  
+No. Its practical accuracy depends on the data and compression settings.

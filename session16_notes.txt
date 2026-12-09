@@ -1,0 +1,74 @@
+# SESSION 16: LATENCY PERCENTILES USING T-DIGEST
+
+## 1. Aim
+To estimate P50, P95 and P99 response-time percentiles using the t-digest algorithm and compare them with exact percentile values.
+
+## 2. Problem Statement
+Average response time does not show how slow requests affect users. Storing every latency value also requires memory. T-digest provides a compact summary for estimating percentiles.
+
+## 3. Concepts
+
+- **Latency:** Time taken by a request to receive a response.
+- **Percentile:** A value below which a given percentage of observations fall.
+- **P50:** Median response time.
+- **P95:** 95% of requests have response times at or below this value.
+- **P99:** 99% of requests have response times at or below this value.
+- **T-digest:** A data structure used to estimate quantiles in a data stream.
+- **Centroid:** A group of values represented by a mean and weight.
+- **Compression:** Combines centroids to reduce storage.
+
+## 4. Algorithm
+1. Generate 10,010 sample latency records.
+2. Calculate exact P50, P95 and P99 values.
+3. Insert latency values into a t-digest.
+4. Compress the centroids.
+5. Estimate P50, P95 and P99.
+6. Compare estimated values with exact values.
+7. Test different compression settings.
+8. Calculate rank error and approximate memory usage.
+
+## 5. Results
+
+### Exact Percentiles
+- P50 = 79.56 ms
+- P95 = 204.64 ms
+- P99 = 295.69 ms
+
+### T-Digest Estimates
+- P50 = 79.51 ms (Error: 0.05 ms)
+- P95 = 203.92 ms (Error: 0.72 ms)
+- P99 = 300.86 ms (Error: 5.17 ms)
+
+### Compression Comparison
+
+| Compression | Centroids | P50 Error | P95 Error | P99 Error |
+|---|---:|---:|---:|---:|
+| 20 | 22 | 1.07 | 2.51 | 20.38 |
+| 50 | 55 | 1.02 | 5.44 | 9.25 |
+| 100 | 113 | 0.05 | 0.72 | 5.17 |
+| 200 | 219 | 0.17 | 1.76 | 2.51 |
+
+### Memory Comparison
+- Original records: 10,010
+- Stored centroids: 113
+- Approximate centroid memory: 1,808 bytes
+- Python object overhead is not included.
+
+### Rank Error
+- P50: 0.060 percentage points
+- P95: 0.065 percentage points
+- P99: 0.071 percentage points
+
+## 6. Advantages
+1. Uses less memory than storing all values.
+2. Supports percentile estimation.
+3. Useful for monitoring response times.
+4. Can summarize large latency datasets.
+
+## 7. Limitations
+1. Percentiles are estimated, not always exact.
+2. Accuracy depends on compression and data distribution.
+3. It does not provide a universal strict error guarantee.
+
+## 8. Conclusion
+The t-digest algorithm successfully estimated P50, P95 and P99 latency percentiles using 113 centroids for 10,010 records. The results were close to exact percentiles while using a compact summary.

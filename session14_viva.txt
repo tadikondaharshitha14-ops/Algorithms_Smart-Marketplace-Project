@@ -1,0 +1,50 @@
+
+SESSION 14: HYPERLOGLOG VIVA QUESTIONS
+
+1. What is HyperLogLog?
+HyperLogLog is a probabilistic data structure used to estimate unique elements.
+
+2. What is cardinality?
+Cardinality means the number of unique elements.
+
+3. Why does HyperLogLog provide approximate results?
+It uses hash values and register statistics instead of storing every element.
+
+4. How are visitor IDs processed?
+Visitor IDs are hashed, and the hash determines the register and rank.
+
+5. What is a register?
+A register stores the maximum rank calculated from hash values.
+
+6. What is precision?
+Precision controls the number of registers and affects memory and accuracy.
+
+7. What is relative error?
+It is the percentage difference between estimated and exact values.
+
+Formula:
+Relative Error = (Absolute Difference / Exact Count) * 100
+
+8. How does HyperLogLog handle repeated visitors?
+Repeated visitors do not significantly change the register values, so they are not counted again as new unique visitors.
+
+9. What is small-cardinality correction?
+It improves estimation accuracy when the number of unique elements is small.
+
+10. How are two HyperLogLog structures merged?
+By taking the maximum value of each pair of corresponding registers. Their configurations must match.
+
+11. What was the exact visitor count in this experiment?
+5000 unique visitors.
+
+12. What was the estimated visitor count?
+5015 visitors.
+
+13. What was the relative error?
+0.31%.
+
+14. How much memory was used?
+256 bytes for 256 registers in this implementation.
+
+15. What is the main advantage of HyperLogLog?
+It estimates large unique counts using very little memory.

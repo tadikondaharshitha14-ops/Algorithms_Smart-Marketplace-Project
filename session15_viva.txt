@@ -1,0 +1,56 @@
+
+SESSION 15: COUNT-MIN SKETCH VIVA QUESTIONS
+
+1. What is Count-Min Sketch?
+It is a probabilistic data structure used to estimate item frequencies.
+
+2. Why do we use Count-Min Sketch?
+To count frequent search queries using limited memory.
+
+3. What is width?
+Width is the number of counters in each row.
+
+4. What is depth?
+Depth is the number of rows or hash functions.
+
+5. What is epsilon?
+Epsilon controls the additive error bound.
+
+6. What is delta?
+Delta controls the probability that the error guarantee fails.
+
+7. What is a hash collision?
+It occurs when different queries map to the same counter.
+
+8. How is a query frequency estimated?
+The sketch finds the counters for the query and returns their minimum.
+
+9. Can Count-Min Sketch underestimate?
+With nonnegative updates, it does not underestimate the true frequency.
+
+10. Why can Count-Min Sketch overestimate?
+Because different queries can share counters due to hash collisions.
+
+11. What happens when width increases?
+The number of counters increases and collisions generally decrease.
+
+12. What happens when depth increases?
+More hash rows are used, improving the probability guarantee.
+
+13. What was the total number of search records?
+1000 records.
+
+14. How many different queries were tested?
+8 different queries.
+
+15. What were the width and depth?
+Width was 28 and depth was 3.
+
+16. How much approximate memory was used?
+336 bytes for 84 counters, assuming 4 bytes per counter.
+
+17. What happened in the rare query collision test?
+The exact count was 1, but the estimated count was 101.
+
+18. What is the main advantage of Count-Min Sketch?
+It provides fast frequency estimation using compact memory.

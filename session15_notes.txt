@@ -1,0 +1,102 @@
+
+# Session 15: Count-Min Sketch for Query Frequency
+
+## Project
+Smart Marketplace Search and Real Time Analytics System
+
+## 1. Aim
+To implement Count-Min Sketch to estimate search-query frequencies using limited memory.
+
+## 2. Problem Statement
+An online marketplace receives many search queries. Storing the exact frequency of every query can require more memory.
+
+Count-Min Sketch provides approximate frequency counts using a compact counter table.
+
+## 3. Algorithm
+1. Initialize Count-Min Sketch with epsilon and delta.
+2. Calculate width and depth.
+3. Create a two-dimensional counter table.
+4. Read each search query.
+5. Generate hash indexes for the query.
+6. Increase the corresponding counters.
+7. To estimate a query frequency, read its counters.
+8. Return the minimum counter value.
+9. Compare estimated counts with exact frequencies.
+10. Test different widths, depths, and collisions.
+
+## 4. Important Concepts
+
+### Count-Min Sketch
+A probabilistic data structure used to estimate the frequency of items in a data stream.
+
+### Width
+Controls the number of counters in each row. Larger width reduces collisions.
+
+### Depth
+Controls the number of hash-function rows. Larger depth improves the probability guarantee.
+
+### Epsilon
+Controls the additive error bound.
+
+### Delta
+Controls the probability that the error guarantee fails.
+
+### Hash Collision
+Occurs when different queries map to the same counter.
+
+### Minimum Counter
+The sketch returns the smallest counter among the hash rows to reduce overestimation.
+
+## 5. Observed Results
+
+- Total search records: 1000
+- Different queries: 8
+- Epsilon: 0.1
+- Delta: 0.05
+- Width: 28
+- Depth: 3
+- Total counters: 84
+- Approximate memory: 336 bytes
+
+### Frequency Results
+
+| Query | Exact | Estimated | Error |
+|---|---:|---:|---:|
+| laptop | 400 | 400 | 0 |
+| mobile | 250 | 250 | 0 |
+| shoes | 150 | 150 | 0 |
+| headphones | 100 | 100 | 0 |
+| watch | 60 | 60 | 0 |
+| tablet | 30 | 30 | 0 |
+| camera | 9 | 9 | 0 |
+| wireless mouse | 1 | 1 | 0 |
+
+### Width and Depth Comparison
+
+| Epsilon | Delta | Width | Depth | Counters |
+|---:|---:|---:|---:|---:|
+| 0.2 | 0.1 | 14 | 3 | 42 |
+| 0.1 | 0.05 | 28 | 3 | 84 |
+| 0.05 | 0.01 | 55 | 5 | 275 |
+
+### Rare Query Collision Test
+- Popular query exact count: 100
+- Rare query exact count: 1
+- Rare query estimated count: 101
+- Overestimation demonstrated successfully.
+
+## 6. Advantages
+1. Uses compact memory.
+2. Supports fast frequency updates.
+3. Works well with large data streams.
+4. Provides a probabilistic error guarantee.
+5. Does not need to store every individual query.
+
+## 7. Limitations
+1. May overestimate frequencies because of collisions.
+2. Does not provide exact counts.
+3. Requires suitable width and depth.
+4. Standard Count-Min Sketch assumes nonnegative frequency updates.
+
+## 8. Conclusion
+Count-Min Sketch successfully estimated marketplace search-query frequencies. The experiment demonstrated exact matches for the main test queries and showed how collisions can overestimate a rare query.

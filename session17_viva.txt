@@ -1,0 +1,61 @@
+# SESSION 17: MINHASH, LSH AND SIMHASH – VIVA QUESTIONS
+
+**1. What is MinHash?**  
+MinHash is a technique used to estimate Jaccard similarity between two sets.
+
+**2. What is Jaccard similarity?**  
+It is the size of the intersection divided by the size of the union of two sets.
+
+**3. What is tokenization?**  
+Tokenization is the process of splitting text into individual words or tokens.
+
+**4. What is LSH?**  
+Locality Sensitive Hashing is a technique that groups similar items to find candidate pairs efficiently.
+
+**5. What is the purpose of LSH?**  
+It reduces the number of comparisons required to find similar items.
+
+**6. What is SimHash?**  
+SimHash converts text into a compact binary fingerprint.
+
+**7. What is Hamming distance?**  
+It is the number of bit positions that differ between two binary fingerprints.
+
+**8. What is a MinHash signature?**  
+It is a compact representation generated using multiple hash functions.
+
+**9. How many hash functions were used in this session?**  
+64 hash functions.
+
+**10. How many LSH bands were used?**  
+16 bands with 4 rows per band.
+
+**11. What is a near-duplicate product?**  
+A product listing that is very similar to another listing but may have small differences.
+
+**12. What was the total number of product listings?**  
+12 product listings.
+
+**13. How many possible product pairs were compared?**  
+66 pairs.
+
+**14. How many exact similar pairs were detected?**  
+6 pairs with Jaccard similarity of at least 0.50.
+
+**15. How many LSH candidate pairs were detected?**  
+6 candidate pairs.
+
+**16. What were the LSH false candidates?**  
+Zero in this experiment.
+
+**17. What happens when the SimHash threshold increases?**  
+The number of candidate pairs generally decreases.
+
+**18. How many SimHash candidates were found at threshold 0.80?**  
+6 candidate pairs.
+
+**19. What are the advantages of MinHash and LSH?**  
+They help find similar items efficiently and reduce unnecessary comparisons.
+
+**20. Where can these algorithms be used?**  
+Duplicate product detection, document similarity, search engines and recommendation systems.

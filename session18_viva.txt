@@ -1,0 +1,73 @@
+# SESSION 18: VIVA QUESTIONS AND ANSWERS
+
+**1. What are heavy hitters?**  
+Heavy hitters are items that occur frequently in a data stream.
+
+**2. What is exact counting?**  
+Exact counting stores the actual frequency of every distinct item.
+
+**3. What is the Misra–Gries algorithm?**  
+It is a streaming algorithm that identifies frequent items using a limited number of counters.
+
+**4. What happens when all Misra–Gries counters are full?**  
+All counters are decreased by one, and zero counters are removed.
+
+**5. What is the Space-Saving algorithm?**  
+It identifies frequent items by replacing the minimum counter when a new item arrives and no free counter is available.
+
+**6. What is counter capacity?**  
+It is the maximum number of counters maintained by an algorithm.
+
+**7. What is a candidate?**  
+A candidate is an item that an approximate algorithm identifies as potentially frequent.
+
+**8. What is top-k recall?**  
+It measures how many actual top-k items are found in the candidate set.
+
+**9. What was the total number of events in Session 18?**  
+10,000 events.
+
+**10. What were the exact top five products?**  
+Laptop, Mobile, Headphones, Shoes and Watch.
+
+**11. How many candidates did Misra–Gries retain?**  
+It retained 4 candidates.
+
+**12. What was the Misra–Gries top-five recall?**  
+80%.
+
+**13. How many candidates did Space-Saving retain?**  
+It retained 5 candidates.
+
+**14. What was the Space-Saving top-five recall?**  
+60%.
+
+**15. What is the Misra–Gries threshold guarantee?**  
+Every item with frequency greater than N/(k+1) is guaranteed to be retained.
+
+**16. What is the Space-Saving threshold guarantee?**  
+Every item with frequency greater than N/k is guaranteed to be retained.
+
+**17. Are these threshold guarantees deterministic?**  
+Yes. Both algorithms provide deterministic threshold guarantees.
+
+**18. What is an advantage of heavy-hitter algorithms?**  
+They identify frequent items using limited memory.
+
+**19. What is a limitation of approximate algorithms?**  
+Their estimated counts and candidate rankings may differ from exact results.
+
+**20. What is the difference between Count-Min Sketch and heavy-hitter algorithms?**  
+Count-Min Sketch estimates the frequency of a specified item, while heavy-hitter algorithms maintain candidates for frequent items.
+
+**21. What is Space-Saving's estimated count?**  
+For a retained item, it is an upper bound on its actual frequency.
+
+**22. Why do we use approximate algorithms?**  
+They help process large data streams without storing every exact frequency.
+
+**23. What was the memory payload in this experiment?**  
+Exact map: 160 bytes; Misra–Gries: 80 bytes; Space-Saving: 80 bytes, using the experiment's 16-byte-per-entry assumption.
+
+**24. What is the conclusion of Session 18?**  
+Heavy-hitter algorithms reduce counter storage, but approximate results can differ from exact top-k results.

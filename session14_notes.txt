@@ -1,0 +1,88 @@
+
+# Session 14: HyperLogLog for Unique Visitors
+
+## Project
+Smart Marketplace Search and Real Time Analytics System
+
+## 1. Aim
+To implement HyperLogLog for estimating the number of unique marketplace visitors using less memory.
+
+## 2. Problem Statement
+The marketplace dashboard needs to count unique visitors. Storing every visitor ID requires more memory as the number of visitors increases.
+
+HyperLogLog estimates the number of unique visitors using a small set of registers.
+
+## 3. Algorithm
+1. Initialize HyperLogLog with a selected precision.
+2. Create registers based on the precision.
+3. Read each visitor ID.
+4. Generate a hash value for the visitor.
+5. Select a register using the hash.
+6. Calculate the leading-zero rank.
+7. Store the maximum rank in the register.
+8. Calculate the estimated unique count.
+9. Compare the estimate with the exact count.
+10. Test different register counts and seeds.
+
+## 4. Concepts
+
+### HyperLogLog
+A probabilistic data structure used to estimate the number of distinct elements.
+
+### Cardinality
+The number of unique elements in a dataset.
+
+### Register
+A small storage location used by HyperLogLog to record hash statistics.
+
+### Precision
+Controls the number of registers. More registers generally improve accuracy but require more memory.
+
+### Relative Error
+Measures the difference between estimated and exact values as a percentage.
+
+### Small-Cardinality Correction
+Improves estimates when the number of unique items is small.
+
+### Merge Operation
+Combines compatible HyperLogLog structures by taking the maximum value of corresponding registers.
+
+## 5. Observed Results
+
+- Total visitor records: 9000
+- Exact unique visitors: 5000
+- Register count: 256
+- Estimated unique visitors: 5015
+- Relative error: 0.31%
+- Register memory: 256 bytes
+
+### Five Seed Results
+
+| Seed | Estimate | Relative Error |
+|---|---:|---:|
+| 0 | 5015 | 0.31% |
+| 1 | 4671 | 6.59% |
+| 2 | 5349 | 6.97% |
+| 3 | 4810 | 3.80% |
+| 4 | 5137 | 2.75% |
+
+### Additional Tests
+- Repeated visitor test: 3 unique visitors estimated correctly.
+- Small-cardinality test: 3 unique visitors estimated correctly.
+- Merge test: Successful.
+
+## 6. Advantages
+1. Uses less memory than storing all visitor IDs.
+2. Estimates large numbers of unique visitors.
+3. Supports merging compatible summaries.
+4. Useful for real-time analytics.
+5. Provides a memory and accuracy trade-off.
+
+## 7. Limitations
+1. Results are approximate, not exact.
+2. Accuracy depends on register count.
+3. Hash quality affects estimation.
+4. Compatible configurations are required for merging.
+
+## 8. Conclusion
+HyperLogLog successfully estimated unique visitors in the Smart Marketplace system. With 256 registers, it estimated 5015 visitors against an exact count of 5000, giving a relative error of 0.31%.

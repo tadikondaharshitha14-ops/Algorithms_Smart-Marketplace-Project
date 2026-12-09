@@ -1,0 +1,74 @@
+
+# Session 13: Bloom Filters
+
+## Project
+Smart Marketplace Search and Real Time Analytics System
+
+## 1. Aim
+To implement Bloom Filters and their variants for efficient product membership checking.
+
+## 2. Problem Statement
+Checking every product ID directly in the database takes time. A Bloom Filter helps identify IDs that are definitely absent or might exist.
+
+## 3. Algorithm
+1. Load product IDs from products.csv.
+2. Create a Bloom Filter with a fixed size.
+3. Calculate hash positions for each product ID.
+4. Insert all product IDs into the filter.
+5. Check whether a product ID might exist.
+6. Perform exact lookup when the filter says it might exist.
+7. Measure false-positive rate.
+8. Demonstrate scalable and counting Bloom Filters.
+9. Demonstrate cuckoo filter relocation and deletion.
+
+## 4. Concepts
+
+### Basic Bloom Filter
+A probabilistic data structure used to test whether an item belongs to a set.
+
+### False Positive
+The filter says an item might exist, but the exact lookup shows that it does not exist.
+
+### False Negative
+The filter says an inserted item does not exist. A correctly implemented standard Bloom Filter does not produce false negatives.
+
+### Scalable Bloom Filter
+Adds new filter layers when the current filter reaches its capacity.
+
+### Counting Bloom Filter
+Uses counters instead of bits and supports deletion.
+
+### Cuckoo Filter
+Uses fingerprints and buckets. It supports insertion, relocation and deletion.
+
+## 5. Observed Results
+
+- Total products: 20
+- Bloom Filter bits: 125
+- Hash functions: 4
+- Theoretical packed memory: 16 bytes
+- Absent IDs tested: 1000
+- False positives: 37
+- Observed false-positive rate: 3.7%
+- Configured target rate: 5%
+- False negatives: None
+- Scalable Bloom Filter layers: 3
+- Counting Bloom Filter deletion: Successful
+- Cuckoo Filter relocation: Successful
+- Cuckoo Filter deletion: Successful
+
+## 6. Advantages
+1. Fast membership checking.
+2. Saves unnecessary exact database lookups.
+3. Requires less memory than storing complete items.
+4. Supports large datasets.
+5. Some variants support deletion.
+
+## 7. Limitations
+1. Basic Bloom Filters can produce false positives.
+2. Standard Bloom Filters do not support safe deletion.
+3. Filter size and hash count affect accuracy.
+4. Exact lookup is still required to confirm an item.
+
+## 8. Conclusion
+Bloom Filters efficiently check product membership in the Smart Marketplace system. The experiment measured a 3.7% false-positive rate and detected all inserted IDs. Scalable, counting and cuckoo filter concepts were also demonstrated.
