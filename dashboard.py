@@ -1,4 +1,4 @@
-
+﻿
 
 import streamlit as st
 import pandas as pd
@@ -10,7 +10,7 @@ from pathlib import Path
 
 st.set_page_config(
     page_title="Smart Marketplace | Admin",
-    page_icon="🛍️",
+    page_icon="ðŸ›ï¸",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -18,6 +18,30 @@ st.set_page_config(
 BASE_DIR = Path(__file__).parent
 DATA_FILE = BASE_DIR / "data" / "products.csv"
 RESULTS_DIR = BASE_DIR / "results"
+# ==========================================
+# SESSION OUTPUT DISPLAY FUNCTION
+# ==========================================
+
+def display_session_output(session_number):
+
+    output_file = RESULTS_DIR / f"session{session_number}_output.txt"
+
+    if output_file.exists():
+
+        with st.expander(
+            f"View Session {session_number} Complete Output",
+            expanded=False
+        ):
+
+            output_text = output_file.read_text(encoding="utf-16")
+
+            st.code(output_text, language="text")
+
+    else:
+
+        st.warning(
+            f"Session {session_number} output file not found."
+        )
 
 # ==========================================
 # CUSTOM CSS DESIGN
@@ -170,6 +194,34 @@ if not required_columns.issubset(products.columns):
     st.error("The product CSV does not contain all expected columns.")
     st.stop()
 
+# ==========================================
+# PRODUCT IMAGE URLS
+# ==========================================
+
+product_images = {
+    "Dell Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    "HP Laptop": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600",
+    "Lenovo Laptop": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600",
+    "Samsung Mobile": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
+    "iPhone": "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600",
+    "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
+    "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
+    "Asus Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
+    "Monitor": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600",
+    "Acer Laptop": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600",
+    "Headphones": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+    "MSI Laptop": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600",
+    "Lenovo ThinkPad": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    "Smart Watch": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+    "Camera": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",
+    "Printer": "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600",
+    "HP Pavilion": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600",
+    "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+    "Power Bank": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600"
+}
+
+
 
 # ==========================================
 # COMMON VALUES
@@ -190,20 +242,21 @@ inventory_value = (products["price"] * products["stock"]).sum()
 
 with st.sidebar:
 
-    st.markdown("# 🛍️ SMART MARKET")
-    st.caption("MARKETPLACE ADMIN PANEL")
+    st.markdown("# Smart Marketplace Search and Real Time Analytics System")
+    st.caption("SEARCH AND REAL TIME ANALYTICS SYSTEM")
 
     st.divider()
 
     page = st.radio(
         "MAIN MENU",
-        [
-            "🏠 Overview",
-            "📦 Product Catalogue",
-            "🔍 Product Search",
-            "📊 Analytics",
-            "⚙️ Algorithm Lab",
-            "📚 Session Progress"
+                [
+            "Overview",
+            "Product Catalogue",
+            "Product Search",
+            "Analytics",
+            "Algorithm Lab",
+            "CO4 - Advanced Vector Search",
+            "Session Progress"
         ],
         label_visibility="visible"
     )
@@ -211,12 +264,12 @@ with st.sidebar:
     st.divider()
 
     st.markdown("### PROJECT STATUS")
-    st.success("12 Sessions Completed")
+    st.success("24 Sessions Completed")
 
     st.markdown(
         "<p style='font-size:12px;color:#c5d0e5'>"
         "Smart Marketplace<br>"
-        "Advanced Data Structures<br>"
+        "Probabilistic Data Structures<br>"
         "Project Dashboard"
         "</p>",
         unsafe_allow_html=True
@@ -243,7 +296,7 @@ def metric_card(icon, label, value, detail):
 # OVERVIEW PAGE
 # ==========================================
 
-if page == "🏠 Overview":
+if page == "Overview":
 
     st.markdown(
         '<div class="main-title">Dashboard Overview</div>',
@@ -251,31 +304,31 @@ if page == "🏠 Overview":
     )
 
     st.markdown(
-        '<div class="sub-title">Welcome to your Smart Marketplace administration panel.</div>',
+        '<div class="sub-title">Welcome to Smart Marketplace Search and Real Time Analytics System.</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(f"""
     <div class="hero">
-        <h2>Welcome to Smart Marketplace 👋</h2>
+        <h2>Welcome to Smart Marketplace Search and Real Time Analytics System 👋</h2>
         <p>Manage products, explore search operations and monitor marketplace analytics.</p>
-        <p><b>Advanced Data Structures Project | Sessions 1–12</b></p>
+       <p><b>Probabilistic Data Structures and Vector Search | Sessions 1–24</b></p>
     </div>
     """, unsafe_allow_html=True)
 
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        metric_card("🛒", "TOTAL PRODUCTS", f"{total_products}", "Products in catalogue")
+        metric_card("ðŸ›’", "TOTAL PRODUCTS", f"{total_products}", "Products in catalogue")
 
     with c2:
-        metric_card("📦", "AVAILABLE PRODUCTS", f"{available}", "Products with stock")
+        metric_card("ðŸ“¦", "AVAILABLE PRODUCTS", f"{available}", "Products with stock")
 
     with c3:
-        metric_card("⚠️", "OUT OF STOCK", f"{out_of_stock}", "Products unavailable")
+        metric_card("âš ï¸", "OUT OF STOCK", f"{out_of_stock}", "Products unavailable")
 
     with c4:
-        metric_card("🏷️", "CATEGORIES", f"{categories}", "Product categories")
+        metric_card("ðŸ·ï¸", "CATEGORIES", f"{categories}", "Product categories")
 
     st.markdown(
         '<div class="section-heading">Marketplace Analytics</div>',
@@ -313,13 +366,15 @@ if page == "🏠 Overview":
         st.metric("Total Stock Units", f"{total_stock:,}")
 
     with b:
-        st.metric("Inventory Value", f"₹{inventory_value:,.0f}")
+        st.metric("Inventory Value", f"â‚¹{inventory_value:,.0f}")
 
     st.markdown(
         '<div class="section-heading">Featured Products</div>',
         unsafe_allow_html=True
     )
 
+    
+                
     st.dataframe(
         products.sort_values("price", ascending=False).head(5),
         use_container_width=True,
@@ -331,7 +386,7 @@ if page == "🏠 Overview":
 # PRODUCT CATALOGUE
 # ==========================================
 
-elif page == "📦 Product Catalogue":
+elif page == "Product Catalogue":
 
     st.markdown(
         '<div class="main-title">Product Catalogue</div>',
@@ -377,11 +432,11 @@ elif page == "📦 Product Catalogue":
 
 
 # ==========================================
+# ==========================================
 # PRODUCT SEARCH
 # ==========================================
 
-elif page == "🔍 Product Search":
-
+elif page == "Product Search":
     st.markdown(
         '<div class="main-title">Product Search</div>',
         unsafe_allow_html=True
@@ -392,14 +447,10 @@ elif page == "🔍 Product Search":
         unsafe_allow_html=True
     )
 
-    st.markdown('<div class="panel">', unsafe_allow_html=True)
-
     keyword = st.text_input(
         "Search Marketplace",
         placeholder="Try Dell Laptop, Mobile, Wireless..."
     )
-
-    st.markdown('</div>', unsafe_allow_html=True)
 
     if keyword.strip():
 
@@ -419,23 +470,39 @@ elif page == "🔍 Product Search":
         st.success(f"{len(result)} matching products found")
 
         if not result.empty:
-            st.dataframe(
-                result,
-                use_container_width=True,
-                hide_index=True
-            )
+
+            for _, product in result.iterrows():
+
+                with st.container(border=True):
+
+                    image_col, details_col = st.columns([1, 2])
+
+                    with image_col:
+                        image_url = product_images.get(product["title"])
+
+                        if image_url:
+                            st.image(
+                                image_url,
+                                caption=product["title"],
+                                use_container_width=True
+                            )
+
+                    with details_col:
+                        st.subheader(product["title"])
+                        st.write(product["description"])
+                        st.write("Category:", product["category"])
+                        st.write("Price: ₹", f'{product["price"]:,.0f}')
+                        st.write("Available Stock:", product["stock"])
+
         else:
             st.warning("No products found. Try another keyword.")
 
     else:
         st.info("Enter a product name or keyword to start searching.")
-
-
-# ==========================================
 # ANALYTICS PAGE
 # ==========================================
 
-elif page == "📊 Analytics":
+elif page == "Analytics":
 
     st.markdown(
         '<div class="main-title">Marketplace Analytics</div>',
@@ -450,10 +517,10 @@ elif page == "📊 Analytics":
     c1, c2, c3 = st.columns(3)
 
     with c1:
-        st.metric("Average Price", f"₹{average_price:,.2f}")
+        st.metric("Average Price", f"â‚¹{average_price:,.2f}")
 
     with c2:
-        st.metric("Highest Price", f"₹{products['price'].max():,.0f}")
+        st.metric("Highest Price", f"â‚¹{products['price'].max():,.0f}")
 
     with c3:
         st.metric("Total Inventory Units", f"{total_stock:,}")
@@ -512,15 +579,15 @@ elif page == "📊 Analytics":
 # ALGORITHM LAB
 # ==========================================
 
-elif page == "⚙️ Algorithm Lab":
+elif page == "Algorithm Lab":
 
     st.markdown(
-        '<div class="main-title">Advanced Data Structures Lab</div>',
+        '<div class="main-title">Probabilistic Data Structures Lab</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
-        '<div class="sub-title">Explore the concepts implemented or demonstrated in Sessions 7–12.</div>',
+        '<div class="sub-title">Explore the concepts implemented or demonstrated in Sessions 13â€“18.</div>',
         unsafe_allow_html=True
     )
 
@@ -533,8 +600,14 @@ elif page == "⚙️ Algorithm Lab":
             "Suffix Automaton",
             "Heavy-Light Decomposition",
             "Link-Cut Tree",
-            "Mo's Algorithm",
-            "Square-Root Decomposition"
+                       "Mo's Algorithm",
+            "Square-Root Decomposition",
+            "Bloom Filter",
+            "HyperLogLog",
+            "Count-Min Sketch",
+            "t-digest Latency Percentiles",
+            "MinHash, LSH and SimHash",
+            "Heavy Hitters"
         ]
     )
 
@@ -664,7 +737,7 @@ elif page == "⚙️ Algorithm Lab":
 
         st.subheader("Session 11 | Heavy-Light Decomposition")
 
-        st.write("Demonstration path: 4 → 2 → 1 → 3 → 7")
+        st.write("Demonstration path: 4 â†’ 2 â†’ 1 â†’ 3 â†’ 7")
 
         st.metric("Path Sum from Session Output", 170)
 
@@ -739,10 +812,111 @@ elif page == "⚙️ Algorithm Lab":
 
 
 # ==========================================
+
+    elif topic == "Bloom Filter":
+
+        st.subheader("Session 13 | Bloom Filter")
+
+        st.write(
+            "Membership checking, false-positive measurement, "
+            "scalable Bloom Filter and Cuckoo Filter."
+        )
+
+        display_session_output(13)
+
+    elif topic == "HyperLogLog":
+
+        st.subheader("Session 14 | HyperLogLog")
+
+        st.write(
+            "Approximate distinct visitor counting and "
+            "register memory comparison."
+        )
+
+        display_session_output(14)
+
+    elif topic == "Count-Min Sketch":
+
+        st.subheader("Session 15 | Count-Min Sketch")
+
+        st.write(
+            "Search frequency estimation, collision testing "
+            "and memory comparison."
+        )
+
+        display_session_output(15)
+
+    elif topic == "t-digest Latency Percentiles":
+
+        st.subheader("Session 16 | t-digest")
+
+        st.write(
+            "Latency percentile estimation, compression "
+            "comparison and rank error."
+        )
+
+        display_session_output(16)
+
+    elif topic == "MinHash, LSH and SimHash":
+
+        st.subheader("Session 17 | Similarity and Duplicate Detection")
+
+        st.write(
+            "Product similarity using Jaccard, MinHash, "
+            "Locality-Sensitive Hashing and SimHash."
+        )
+
+        display_session_output(17)
+
+    elif topic == "Heavy Hitters":
+
+        st.subheader("Session 18 | Heavy Hitters")
+
+        st.write(
+            "Misra-Gries, Space-Saving, top product frequencies "
+            "and approximation comparison."
+        )
+
+        display_session_output(18)
+
+elif page == "CO4 - Advanced Vector Search":
+
+    st.markdown(
+        '<div class="main-title">CO4 - Advanced Vector Search</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="sub-title">Sessions 19–24 | Vector Search and High-Dimensional Similarity</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "Explore exact search, distance metrics, tree-based search, "
+        "graph-based search and integrated vector search."
+    )
+
+    co4_sessions = {
+        19: "Exact Vector Search",
+        20: "Distance Metrics",
+        21: "KD Tree and Ball Tree",
+        22: "HNSW, NSG and DiskANN",
+        23: "IVF, PQ, OPQ and Residual",
+        24: "Integrated Vector Search"
+    }
+
+    for number, title in co4_sessions.items():
+
+        with st.expander(f"Session {number} | {title}"):
+
+            st.write(f"Topic: {title}")
+
+            display_session_output(number)
+
 # SESSION PROGRESS
 # ==========================================
 
-elif page == "📚 Session Progress":
+elif page == "Session Progress":
 
     st.markdown(
         '<div class="main-title">Project Session Progress</div>',
@@ -755,23 +929,35 @@ elif page == "📚 Session Progress":
     )
 
     descriptions = {
-        1: "Project Setup and Product Data",
-        2: "Core Data Structures",
-        3: "Product Search Operations",
-        4: "Hashing and Collision Handling",
-        5: "Profiling-Driven Optimization",
-        6: "Performance Evaluation",
-        7: "Fenwick Tree and Lazy Segment Tree",
-        8: "Persistent Data Structures",
-        9: "Suffix Array and LCP",
-        10: "Suffix Automaton",
-        11: "HLD and Link-Cut Tree Demonstrations",
-        12: "Mo's Algorithm and Square-Root Decomposition"
-    }
+    1: "Project Setup and Product Data",
+    2: "Core Data Structures",
+    3: "Product Search Operations",
+    4: "Hashing and Collision Handling",
+    5: "Profiling-Driven Optimization",
+    6: "Performance Evaluation",
+    7: "Fenwick Tree and Lazy Segment Tree",
+    8: "Persistent Data Structures",
+    9: "Suffix Array and LCP",
+    10: "Suffix Automaton",
+    11: "HLD and Link-Cut Tree Demonstrations",
+    12: "Mo's Algorithm and Square-Root Decomposition",
+    13: "Bloom Filter",
+    14: "HyperLogLog",
+    15: "Count-Min Sketch",
+    16: "t-digest Latency Percentiles",
+    17: "MinHash, LSH and SimHash",
+    18: "Heavy Hitters and Approximation Review",
+    19: "Exact Vector Search",
+    20: "Distance Metrics",
+    21: "KD Tree and Ball Tree",
+    22: "HNSW, NSG and DiskANN",
+    23: "IVF, PQ, OPQ and Residual",
+    24: "Integrated Vector Search"
+}
 
     completed = 0
 
-    for number in range(1, 13):
+    for number in range(1, 25):
 
         script = BASE_DIR / f"session{number}.py"
         notes = BASE_DIR / f"session{number}_notes.txt"
@@ -798,21 +984,21 @@ elif page == "📚 Session Progress":
             with col1:
                 st.write(
                     "Python file:",
-                    "✅ Available" if script_exists else "❌ Missing"
+                    "âœ… Available" if script_exists else "âŒ Missing"
                 )
                 st.write(
                     "Notes:",
-                    "✅ Available" if notes_exists else "Not found"
+                    "âœ… Available" if notes_exists else "Not found"
                 )
 
             with col2:
                 st.write(
                     "Viva:",
-                    "✅ Available" if viva_exists else "Not found"
+                    "âœ… Available" if viva_exists else "Not found"
                 )
                 st.write(
                     "Output:",
-                    "✅ Available" if output_exists else "❌ Missing"
+                    "âœ… Available" if output_exists else "âŒ Missing"
                 )
 
             if output_exists:
@@ -834,16 +1020,16 @@ elif page == "📚 Session Progress":
     c1, c2 = st.columns(2)
 
     with c1:
-        st.metric("Completed Sessions", f"{completed}/12")
+        st.metric("Completed Sessions", f"{completed}/24")
 
     with c2:
-        percentage = completed / 12 * 100
+        percentage = completed / 24 * 100
         st.metric("Project Progress", f"{percentage:.1f}%")
 
-    st.progress(completed / 12)
+    st.progress(completed / 24)
 
-    if completed == 12:
-        st.success("All 12 session programs and their outputs are present!")
+    if completed == 24:
+        st.success("All 24 session programs and their outputs are present!")
     else:
         st.warning("Some session programs or outputs need checking.")
 
@@ -859,8 +1045,10 @@ st.markdown(
     <div style="text-align:center; padding:15px; color:#718096;">
         <b>SMART MARKETPLACE</b><br>
         Search and Real-Time Analytics System<br>
-        Advanced Data Structures Project | Sessions 1–12
+        Probabilistic Data Structures and Vector Search | Sessions 1–24
     </div>
     """,
     unsafe_allow_html=True
 )
+
+
